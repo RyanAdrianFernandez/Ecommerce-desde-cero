@@ -56,5 +56,23 @@ Caso de uso correcto para la Compra:
 El usuario hace click en un producto, es redirigido a una pagina solo del producto. hace click en comprar, se verifica que el usuario tiene la sesión iniciada. se despliega un menu con las opciones de compra (tarjeta de debito, crédito). el usuario presiona debito, elije el lugar en donde va a recibir el producto y presiona el boton comprar. El usuario es redirigido a una pestaña final de compra donde se detalla lo que va a comprar, el monto a gastar, y el lugar elegido para recibir el producto y el tiempo estimado de llegada. El usuario presiona finalizar compra y le aparece un popup donde se muestra "Comprando" y una transición de una animación que se veas cargando, hasta que se realice la compra. El usuario ve finalmente un aviso de "Su compra ha sido realizada con éxito!" y automaticamente le llega un mail de compra donde se detalla lo que compro y detalles necesarios. fin de caso de uso para la compra.  
 
 ## Para continuar mañana
-armar diagrama de Relaciones para la Base de Datos. Plantear las Entidades y las relaciones en Draw IO.
+En el diagrama
 
+Sigue una línea de más. Sale del borde de usuario (a la altura de estaActivo) y llega a direccion_envio. Es la que quedó de cuando conectaste las direcciones. Borrala.
+cantidad_productos en Carrito sobra. Es el contador que se calcula a partir de los ítems.
+Faltan dos líneas hacia Producto. Los ítems de Carrito y de Pedido apuntan a un producto, pero hoy producto no está conectado con ninguna de las dos cajas. Agregá una línea de carrito a producto rotulada items.producto y otra de pedido a producto con el mismo rótulo.
+Cardinalidad de Usuario con Pedido y Producto. Las puntas que usaste son "uno o muchos" (pata de gallo con una raya). Un usuario nuevo tiene cero pedidos y cero productos, así que corresponde "cero o muchos" (pata de gallo con un círculo, ERzeroToMany en draw.io).
+
+Nombres, si querés pulir
+
+Unificá el estilo: estaActivo pasa a esta_activo, Mail a email, y Nombre y Apellido se separa en nombre y apellido.
+estado_actual (Producto) y estado_pedido (Pedido) pueden llamarse los dos estado.
+En ItemPedido, precio puede ser precio_unitario, para que se note que es el precio congelado.
+Pedido necesita una fecha_creacion: es la fecha de la compra.
+
+En NOTES.md (sigue como estaba antes de modelar):
+
+Reemplazá la sección "Relaciones", que todavía tiene un - Usuario vacío y la línea de "Comprados y vendidos".
+Sumá a "Reglas de negocio" las que fuimos agregando: precio mayor a 0, stock no negativo, no comprar el propio producto, solo el dueño ve su carrito, transiciones de estado del pedido, etc.
+Agregá una sección "Decisiones" con una línea por cada una: pago simulado, borrado lógico, un pedido por vendedor, ítems embebidos, dirección solo dentro del pedido.
+Mostrá el diagrama. Tu PNG se llama diagrama_Entidad_Relacion.drawio.png, así que la línea es:
