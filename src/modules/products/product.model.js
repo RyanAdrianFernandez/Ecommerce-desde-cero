@@ -1,4 +1,4 @@
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema(
     {
@@ -18,7 +18,7 @@ const productSchema = new mongoose.Schema(
         },
         category: {
             type: String,
-            enum: ["electronica","ropa", "casa", "otro"], // enun es para decidir que valores se pueden ingresar, valores ya conocidos
+            enum: ["electronics","clothing", "home", "other"], // enun es para decidir que valores se pueden ingresar, valores ya conocidos
             required: true
         },
         images: [String],
@@ -27,7 +27,11 @@ const productSchema = new mongoose.Schema(
             ref:"User", 
             required: true
         },
-        status: {type: String, enum:["active", "paused", "deleted"], default: active},
+        status: {
+            type: String, 
+            enum:["active", "paused", "deleted"], 
+            default: "active"
+        },
     }, 
     { timestamps: true }
 );
